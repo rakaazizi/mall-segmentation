@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation (Mall)</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <b class="logo">M</b>
+            Mall <span>Analytics</span>
+        </div>
+
+        <div class="group">
+            <label>Pengantar</label>
+            <button class="nav active" data-page="beranda">⌂　Beranda</button>
+            <button class="nav" data-page="dataset">▤　Tentang Dataset</button>
+            <button class="nav" data-page="eda">▥　Eksplorasi Data (EDA)</button>
+        </div>
+
+        <div class="group">
+            <label>Pengolahan & Model</label>
+            <button class="nav" data-page="preprocessing">☷　Preprocessing</button>
+            <button class="nav" data-page="pca">♧　Reduksi Dimensi (PCA)</button>
+            <button class="nav" data-page="modelling">◉　Modelling & Evaluasi</button>
+        </div>
+
+        <div class="group">
+            <label>Penerapan</label>
+            <button class="nav" data-page="prediksi">⌕　Prediksi Satu Pelanggan</button>
+            <button class="nav" data-page="massal">⇧　Prediksi Massal (CSV)</button>
+            <button class="nav" data-page="kesimpulan">✓　Kesimpulan & Saran</button>
+        </div>
+
+        <div class="side-foot">
+            <hr>
+            Tugas Machine Learning - Kelompok 3<br>
+            Informatika, Universitas Pamulang
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="top">Fork　●　⋮</div>
+
+        <section class="page show" id="beranda">
+            <h1>Customer Segmentation (Mall)</h1>
+            <p class="sub">Implementasi Machine Learning berbasis web</p>
+
+            <p class="intro">
+                Website ini memaparkan tahapan proyek pengelompokan
+                pelanggan mall berdasarkan karakteristik dan perilaku
+                belanja. Proses dimulai dari pengenalan data, eksplorasi,
+                preprocessing, reduksi dimensi, pemodelan K-Means,
+                hingga prediksi segmentasi pelanggan.
+            </p>
+
+            <div class="metrics">
+                <article><span>Jumlah pelanggan</span><strong id="total">200</strong></article>
+                <article><span>Jumlah cluster</span><strong id="clusters">5</strong></article>
+                <article><span>Rata-rata pendapatan</span><strong id="income">-</strong></article>
+                <article><span>Rata-rata spending score</span><strong id="spend">-</strong></article>
+            </div>
+
+            <hr>
+            <h2>Alur pengerjaan</h2>
+
+            <div class="steps">
+                <article><b>1. Dataset</b><p>Mengenali karakteristik pelanggan berdasarkan usia, pendapatan tahunan, dan skor pengeluaran.</p></article>
+                <article><b>2. EDA & Preprocessing</b><p>Memahami distribusi data dan menyiapkan fitur untuk pemodelan.</p></article>
+                <article><b>3. Reduksi PCA</b><p>Memproyeksikan fitur agar pola kelompok pelanggan mudah diamati.</p></article>
+                <article><b>4. Modelling</b><p>Mengelompokkan pelanggan menggunakan algoritma K-Means.</p></article>
+            </div>
+
+            <div class="note">
+                <b>Tujuan Proyek</b>
+                <p>Membantu memahami kelompok pelanggan sehingga strategi promosi dan pelayanan mall dapat disesuaikan dengan karakteristik setiap segmen.</p>
+            </div>
+        </section>
+
+        <section class="page" id="dataset">
+            <h1>Tentang Dataset</h1>
+            <p class="sub">Mengenal data pelanggan mall</p>
+
+            <p class="intro">Dataset Mall Customers berisi informasi pelanggan mall untuk mempelajari pola pendapatan dan perilaku pengeluaran.</p>
+
+            <div class="cards">
+                <article><b>CustomerID</b><p>Identitas unik pelanggan.</p></article>
+                <article><b>Gender</b><p>Jenis kelamin pelanggan.</p></article>
+                <article><b>Age</b><p>Usia pelanggan dalam tahun.</p></article>
+                <article><b>Annual Income</b><p>Pendapatan tahunan dalam ribuan dolar.</p></article>
+                <article><b>Spending Score</b><p>Skor pengeluaran pelanggan dari 1 sampai 100.</p></article>
+            </div>
+
+            <div class="panel">
+                <h2>Preview Dataset</h2>
+                <div class="tablewrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Gender</th><th>Age</th><th>Income</th><th>Spending</th><th>Cluster</th></tr></thead>
+                        <tbody id="datasetTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="eda">
+            <h1>Eksplorasi Data (EDA)</h1>
+            <p class="sub">Exploratory Data Analysis</p>
+
+            <div class="charts">
+                <div class="panel"><h2>Distribusi Usia</h2><canvas id="ageChart"></canvas></div>
+                <div class="panel"><h2>Distribusi Pendapatan</h2><canvas id="incomeChart"></canvas></div>
+                <div class="panel"><h2>Distribusi Spending Score</h2><canvas id="spendingChart"></canvas></div>
+                <div class="panel"><h2>Komposisi Gender</h2><canvas id="genderChart"></canvas></div>
+            </div>
+        </section>
+
+        <section class="page" id="preprocessing">
+            <h1>Preprocessing</h1>
+            <p class="sub">Tahap persiapan data sebelum clustering</p>
+
+            <div class="panel prose">
+                <h2>Langkah Preprocessing</h2>
+                <ol>
+                    <li>Memilih fitur Age, Annual Income, dan Spending Score.</li>
+                    <li>Memeriksa data kosong dan data yang tidak valid.</li>
+                    <li>Melakukan standardisasi data agar skala fitur seimbang.</li>
+                    <li>Menggunakan data yang telah diproses untuk algoritma K-Means.</li>
+                </ol>
+            </div>
+
+            <div class="metrics">
+                <article><span>Jumlah data valid</span><strong id="valid">200</strong></article>
+                <article><span>Jumlah fitur</span><strong>3</strong></article>
+            </div>
+        </section>
+
+        <section class="page" id="pca">
+            <h1>Reduksi Dimensi (PCA)</h1>
+            <p class="sub">Visualisasi data pelanggan dalam dua dimensi</p>
+            <div class="panel">
+                <h2>Proyeksi PCA</h2>
+                <canvas id="pcaChart"></canvas>
+                <p>Catatan: visualisasi ini merupakan proyeksi ilustratif, bukan perhitungan PCA matematis penuh.</p>
+            </div>
+        </section>
+
+        <section class="page" id="modelling">
+            <h1>Modelling & Evaluasi</h1>
+            <p class="sub">Pengelompokan pelanggan menggunakan K-Means</p>
+
+            <div class="panel setting">
+                <div><h2>Pengaturan K-Means</h2><p>Pilih jumlah cluster pelanggan.</p></div>
+                <div>
+                    Jumlah Cluster:
+                    <select id="k">
+                        <option>2</option><option>3</option><option>4</option>
+                        <option selected>5</option><option>6</option><option>7</option>
+                    </select>
+                    <button class="action" id="apply">Terapkan Model</button>
+                </div>
+            </div>
+
+            <div class="charts">
+                <div class="panel"><h2>Hasil Clustering</h2><canvas id="clusterChart"></canvas></div>
+                <div class="panel"><h2>Jumlah Pelanggan per Cluster</h2><canvas id="countChart"></canvas></div>
+            </div>
+
+            <div class="panel">
+                <h2>Karakteristik Cluster</h2>
+                <div class="tablewrap">
+                    <table>
+                        <thead><tr><th>Cluster</th><th>Jumlah</th><th>Rata-rata Usia</th><th>Income</th><th>Spending</th></tr></thead>
+                        <tbody id="clusterTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="prediksi">
+            <h1>Prediksi Satu Pelanggan</h1>
+            <p class="sub">Prediksi segmen berdasarkan karakteristik pelanggan</p>
+
+            <div class="panel">
+                <h2>Masukkan Data Pelanggan</h2>
+                <form id="predict">
+                    <label>Usia (tahun)<input type="number" id="pa" value="25" min="15" max="100" required></label>
+                    <label>Annual Income (k$)<input type="number" id="pi" value="50" min="0" required></label>
+                    <label>Spending Score<input type="number" id="ps" value="50" min="1" max="100" required></label>
+                    <button class="action">Prediksi Cluster</button>
+                </form>
+                <div class="result" id="result">Hasil prediksi akan ditampilkan di sini.</div>
+            </div>
+        </section>
+
+        <section class="page" id="massal">
+            <h1>Prediksi Massal (CSV)</h1>
+            <p class="sub">Upload data pelanggan untuk mendapatkan hasil segmentasi.</p>
+
+            <div class="panel center">
+                <h2>Upload Dataset Pelanggan</h2>
+                <p>CSV wajib memiliki kolom Age, Annual Income (k$), dan Spending Score (1-100).</p>
+                <input type="file" id="csv" accept=".csv">
+                <p id="status">Belum ada file yang dipilih.</p>
+                <button class="action" id="download">Download Hasil Segmentasi</button>
+            </div>
+
+            <div class="panel">
+                <h2>Preview Hasil</h2>
+                <div class="tablewrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Age</th><th>Income</th><th>Spending</th><th>Cluster</th></tr></thead>
+                        <tbody id="massTable"><tr><td colspan="5">Belum ada data upload.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="kesimpulan">
+            <h1>Kesimpulan & Saran</h1>
+            <p class="sub">Rangkuman hasil analisis customer segmentation</p>
+
+            <div class="panel prose">
+                <h2>Kesimpulan</h2>
+                <p>Customer segmentation membantu mengelompokkan pelanggan mall berdasarkan kemiripan usia, pendapatan tahunan, dan skor pengeluaran. Algoritma K-Means digunakan untuk membentuk kelompok pelanggan sehingga karakteristik setiap segmen dapat dibandingkan.</p>
+                <p>Hasil pengelompokan dapat menjadi dasar untuk memahami perilaku pelanggan dan menyusun strategi pemasaran yang lebih sesuai.</p>
+
+                <h2>Saran</h2>
+                <ol>
+                    <li>Gunakan dataset pelanggan yang lengkap dan terbaru.</li>
+                    <li>Bandingkan beberapa pilihan jumlah cluster.</li>
+                    <li>Evaluasi hasil clustering dengan metrik yang relevan.</li>
+                    <li>Perbarui segmentasi pelanggan secara berkala.</li>
+                </ol>
+            </div>
+        </section>
+
+        <footer>Customer Segmentation (Mall) · Tugas Machine Learning · Universitas Pamulang</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
